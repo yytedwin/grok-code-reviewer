@@ -1,22 +1,13 @@
 # Grok Code Reviewer
 
-A small CLI that asks Grok to review a code file (or a unified diff) and returns a structured Markdown review — with a hard rule: **cite line numbers, never invent APIs, and say "insufficient context" instead of guessing**.
+A small CLI that sends a code file (or a unified diff) to Grok and returns a structured Markdown review.
 
-I use it as a second pair of eyes on my own small tools before I commit them. It grew out of the same habit as my [miniapp-audit](https://github.com/yytedwin/miniapp-audit) project — a pre-launch security checklist for mini apps — applied here to everyday code review instead of release checks.
-
-## Why this exists
-
-LLM code reviews are only useful if they stay honest:
-
-1. **Line numbers or it didn't happen** — every finding points at the exact lines it is about
-2. **No invented APIs** — if a claim depends on library behaviour that isn't in the provided code, the review has to say so
-3. **"Insufficient context" is a valid answer** — guessing about unseen code is worse than admitting the gap
-4. **Fixed structure** — Summary / Correctness risks / Security issues / Style & clarity / Suggested fixes, every time, so reviews are easy to scan and compare
+I use it as a second pair of eyes on my own small tools before I commit them. It is a companion to my [miniapp-audit](https://github.com/yytedwin/miniapp-audit) project — a pre-launch security checker for mini apps — applied here to everyday code review instead of release checks.
 
 ## What it does
 
 ```bash
-# No API key needed — see the review scaffold and the checklist it applies
+# No API key needed — see the review scaffold and the areas it covers
 python3 reviewer.py path/to/file.py --dry-run
 
 # With Grok (xAI API, OpenAI-compatible endpoint)
@@ -26,7 +17,7 @@ python3 reviewer.py path/to/file.py
 git diff > change.patch && python3 reviewer.py change.patch
 ```
 
-In live mode the file is sent with line numbers attached, and the model's reply is printed as Markdown (use `--out review.md` to save it).
+The review comes back in five sections: Summary / Correctness risks / Security issues / Style & clarity / Suggested fixes. In live mode the file is sent with line numbers attached, and the model's reply is printed as Markdown (use `--out review.md` to save it).
 
 ## Why Grok
 
@@ -37,7 +28,7 @@ In live mode the file is sent with line numbers attached, and the model's reply 
 
 ```
 reviewer.py            # CLI entry point (zero dependencies, stdlib only)
-prompts.py             # The review prompt encoding the honesty rules
+prompts.py             # The review prompt
 examples/
   sample-review.md     # A real dry-run output, run on reviewer.py itself
 ```
@@ -51,7 +42,7 @@ examples/
 
 ## 中文说明
 
-一个用 Grok API 做代码审查的小命令行工具：输入代码文件或 diff，输出结构化的 Markdown 审查报告。规则和我其他工具一样诚实优先——必须标注行号、不许编造 API、上下文不足就直说，不猜。它和我的 miniapp-audit（小程序上线前安全检查）是同一条思路：发布/提交之前，先过一遍清单。
+一个用 Grok API 做代码审查的小命令行工具：输入一个代码文件或 diff，输出一份 Markdown 审查报告，分摘要、正确性风险、安全问题、风格与清晰度、修复建议五节。我一般在提交自己的小工具之前先用它过一遍，顺手看看有没有漏掉的问题。它和我的 miniapp-audit（小程序上线前安全检查工具）是一类东西，都是提交前先检查一遍的小工具。
 
 ## License
 

@@ -11,15 +11,11 @@ API_URL = "https://api.x.ai/v1/chat/completions"
 DEFAULT_MODEL = os.environ.get("GROK_MODEL", "grok-4.5")
 
 CHECKLIST = [
-    "Correctness: logic errors, off-by-one, unhandled edge cases, "
-    "wrong assumptions about inputs",
-    "Security: injection, unsafe deserialization, secrets in code, "
-    "missing input validation, overly broad permissions",
-    "Error handling: swallowed exceptions, missing timeouts/retries "
-    "where the code depends on them, resource leaks",
-    "Style & clarity: naming, dead code, duplicated logic, comments "
-    "that disagree with the code",
-    "Fixes: for each real finding, a concrete suggested change",
+    "Correctness",
+    "Security",
+    "Error handling",
+    "Style & clarity",
+    "Suggested fixes",
 ]
 
 SECTIONS = ["Summary", "Correctness risks", "Security issues",
@@ -53,19 +49,12 @@ def dry_run(path: str, text: str) -> str:
            "## Review scaffold", ""]
     for section in SECTIONS:
         out.append(f"### {section}")
-        out.append("- [dry-run] The live review would fill this section "
-                   "from the checklist below.")
+        out.append("- [dry-run] The live review would fill this section.")
         out.append("")
-    out.append("## Checklist the live review applies")
+    out.append("## Review areas")
     out.append("")
     for item in CHECKLIST:
-        out.append(f"- [ ] {item}")
-    out.append("")
-    out.append("## Rules in force")
-    out.append("")
-    out.append("- Cite line numbers when possible")
-    out.append("- Never invent APIs or library behaviour")
-    out.append('- Say "insufficient context" instead of guessing')
+        out.append(f"- {item}")
     out.append("")
     out.append("## First lines of input (for reference)")
     out.append("")
